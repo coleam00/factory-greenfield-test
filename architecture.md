@@ -26,7 +26,8 @@
 - Recipe: name, and a list of ingredient lines (name, optional quantity, optional unit).
 - Plan entry: a weekday (Monday to Sunday) and a recipe; any number per day; one current week.
 - Pantry item: ingredient name; from Phase 2 also optional quantity, unit and use-by date.
-- Grocery list: computed on request, never stored. Matching key is the ingredient name lowercased and trimmed, plus the unit exactly as typed (lowercased, trimmed). Lines whose units differ stay separate.
+- Grocery list: computed on request, never stored. Matching key is the ingredient name lowercased and trimmed, plus the unit exactly as typed (lowercased, trimmed). Lines whose units differ stay separate, and a line with no quantity stays beside the summed line of the same name and unit rather than being folded into it.
+- API: `GET /api/week` returns `{recipes, plan, list}`, and every route that changes recipes or the plan answers with that same shape, so the UI replaces its state with the response.
 - Events (`EVENT_TYPES`): `planning_started`, `planning_finished`, `pantry_updated`, `item_thrown_out`, each with a timestamp. A finished session is the time from a `planning_started` to the next `planning_finished`.
 
 ## Boundaries
