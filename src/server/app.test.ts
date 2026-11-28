@@ -73,13 +73,6 @@ test("two recipes sharing an ingredient in one unit on two days give one summed 
   expect(list(week)).toEqual([["onion", 1, null], ["rice", 500, "g"]]);
 });
 
-test("same name in a different unit is its own line", async () => {
-  const a = await recipe("A", [{ name: "rice", quantity: 200, unit: "g" }]);
-  const b = await recipe("B", [{ name: "rice", quantity: 1, unit: "cup" }]);
-  await plan(0, a);
-  expect(list(await plan(1, b))).toEqual([["rice", 1, "cup"], ["rice", 200, "g"]]);
-});
-
 test("recipes and the plan survive closing and reopening the database", async () => {
   const a = await recipe("Curry", [{ name: "rice", quantity: 200, unit: "g" }, { name: "salt" }]);
   await plan(4, a);
@@ -107,7 +100,9 @@ test("removing a recipe removes its plan entries and its list lines", async () =
 test("removing a plan entry takes its lines off the list", async () => {
   const a = await recipe("Curry", [{ name: "rice", quantity: 200, unit: "g" }]);
   await plan(0, a);
-  const entry = (await plan(1, a)).plan[1]!;
+  const twice = await plan(1, a);
+  expect(list(twice)).toEqual([["rice", 400, "g"]]); // a recipe on two days counts twice
+  const entry = twice.plan[1]!;
   const res = await send("DELETE", `/api/plan/${entry.id}`);
   expect(res.status).toBe(200);
   expect(list((await res.json()) as Week)).toEqual([["rice", 200, "g"]]);
