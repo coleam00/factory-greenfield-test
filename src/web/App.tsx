@@ -228,5 +228,6 @@ label input { display: block; width: 100%; margin: 0.25rem 0 0.5rem; }
 .day { border-top: 1px solid #ddd; }
 .recipe { border-top: 1px solid #ddd; }
 .hint { color: #555; margin: 0.25rem 0; }
-.error { color: #a00; background: #fee; padding: 0.5rem; }
+/* Sticky, so a refused save or remove is seen wherever on the page the owner pressed. */
+.error { position: sticky; top: 0; z-index: 1; color: #a00; background: #fee; padding: 0.5rem; margin: 0; border: 1px solid #a00; }
 `;
